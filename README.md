@@ -1,7 +1,7 @@
 # Kegelclub-App
 
 Eine App für Kegelclubs/Kegelvereine zur Vereinsverwaltung:
-Mitgliederverwaltung, Kegelabend-Planung mit Zu-/Absage, später
+Mitgliederverwaltung, Kegelabend-Planung mit Zu-/Absage,
 automatische Kegelkasse, Statistiken/Ranglisten, Turnier-/
 Saisonverwaltung und Ankündigungen.
 
@@ -72,9 +72,13 @@ npx supabase migration up
 In `kegelclub-app/.env` (Vorlage in `kegelclub-app/env.example`):
 
 ```
-EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+EXPO_PUBLIC_SUPABASE_URL=http://127.0.0.1:61321
 EXPO_PUBLIC_SUPABASE_ANON_KEY=<ANON_KEY aus `supabase status`>
 ```
+
+Die Ports sind in `supabase/config.toml` auf den Bereich 61320–61329
+verschoben (API 61321, Studio 61323), statt der Standard-54320er –
+siehe Hinweis zum Windows-Portkonflikt in CLAUDE.md.
 
 **3. App starten**
 
@@ -105,7 +109,7 @@ erreicht.
   zu-/absagen
 
 Supabase Studio (Tabellen direkt einsehen) läuft unter
-`http://127.0.0.1:54323`.
+`http://127.0.0.1:61323`.
 
 **Lokale Instanz stoppen:**
 
@@ -159,8 +163,9 @@ Anforderungen später rein deutsche/eigene Infrastruktur nötig machen.
   eigenen Server deploybar ist. Gedacht als eingeloggtes
   Vereins-Dashboard, nicht als öffentliche Marketing-Seite.
 - **iOS/Android:** über [EAS Build](https://docs.expo.dev/build/introduction/)
-  (Cloud-Build, kein lokales Xcode/Android-Studio-Setup nötig) –
-  dafür ist noch kein `eas.json` im Projekt eingerichtet.
+  (Cloud-Build, kein lokales Xcode/Android-Studio-Setup nötig).
+  `kegelclub-app/eas.json` ist mit den Profilen `development`,
+  `preview` und `production` eingerichtet.
 
 ## Datenbank-Migrationen
 
